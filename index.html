@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Codex 编程自测 · 本地版</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182d31;--muted:#50656a;--line:#d5dfdc;--green:#006956;--soft:#e6f4ec;--code:Consolas,monospace}
+body{margin:0;background:#f3f6f3;color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(1080px,92%);margin:0 auto;padding:36px 0}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:600 15px var(--code);letter-spacing:1px}
+.logo svg{width:32px;color:var(--green)}.note,small,footer{font-size:13px;color:var(--muted)}
+.intro{margin:24px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.5px;line-height:1.4}
+.intro p{color:var(--muted);margin-top:6px}h2{font-size:19px;line-height:1.5}h3{font-size:15px}
+.panel{padding:24px;background:white;border:1px solid var(--line);border-radius:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}
+.step{font:600 13px var(--code);color:var(--green);margin-right:10px}
+p.lead{font-size:14px;margin:8px 0 18px;color:var(--muted)}
+button,input,textarea,select{font:inherit;border-radius:8px;padding:9px 12px;border:1px solid #bdccc7;color:var(--ink);background:#fff;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:600;line-height:1.65}
+button:hover{background:#eef4f2}button:disabled{cursor:default;opacity:.48}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;padding-inline:20px}
+button.primary:hover:enabled{background:#004f41}
+:focus-visible{outline:3px solid #61b3a1;outline-offset:2px}
+.topics{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.topics li{font-size:14px;display:flex;align-items:center;gap:7px}
+.topics b{font:14px var(--code);width:24px;text-align:center;background:var(--soft);color:var(--green);border-radius:5px;line-height:24px;flex-shrink:0}
+summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}
+textarea{width:100%;display:block;resize:vertical;font:14px/1.55 var(--code);background:#f8faf9}
+#prompt{margin-top:12px;font-family:var(--code),"Microsoft YaHei";height:300px}
+.fields{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600}label input,label select{width:100%;font-size:14px;font-weight:400;margin-top:4px;height:42px;padding:6px 10px}
+#answer{height:110px;margin:6px 0 14px;font-weight:400}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#result:empty,#hint:empty{display:none}#hint{padding-top:10px;font-size:13px;color:var(--green)}
+#result{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;font-size:14px}
+.score{font:600 25px var(--code);color:var(--green)}
+.bad{color:#a04317;background:#fff4e9;padding:10px 14px;border-radius:8px;overflow-wrap:anywhere}
+.good{color:var(--green);background:var(--soft);padding:10px 14px;border-radius:8px}
+#result details{margin-top:12px}#result code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f5;padding:8px}
+.history{margin-top:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0}th{color:var(--muted);font-weight:500}
+.empty{padding:18px 12px;background:#f6f8f7;text-align:center;font-size:14px;color:var(--muted);border-radius:8px}
+footer{margin-top:18px}footer a{color:var(--green)}
+@media(max-width:810px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{padding:20px 0}.intro{margin:16px 0}.topics li{font-size:13px}.topics{column-gap:6px}}
+@media(max-width:410px){.fields{grid-template-columns:1fr}.topics{grid-template-columns:1fr 1fr}.topics b{width:18px}.topics li{font-size:12px;gap:4px}.panel{padding:15px}}
+</style></head>
+<body><main>
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="29" height="29" rx="8"/><path d="M7 17h4l3-8 4 14 3-8h4"/></svg>CODEX CHECK</div><span class="note">本地判分 · 无需密钥 · 题组 01</span></header>
+<div class="intro"><h1>Codex 编程自测</h1><p>用同一组题比较不同时间或新旧对话中的表现。单次得分无法确认账号受限或后台换模。</p></div>
+<div class="grid">
+<section class="panel">
+<h2><span class="step">01</span>复制题目到 Codex</h2>
+<p class="lead">新建一个空白对话，把 8 题一起发出。每次测试只需发送一条消息，按正常对话消耗额度。</p>
+<ul class="topics" id="topics"></ul>
+<div class="row"><button type="button" class="primary" id="copy">复制全部题目</button><span class="note">固定题组 · 8 题</span></div>
+<div id="hint" role="status"></div>
+<details id="preview" style="margin-top:16px"><summary>查看题目或手动复制</summary><textarea id="prompt" aria-label="整组测试题" readonly></textarea></details>
+</section>
+<section class="panel">
+<h2><span class="step">02</span>粘贴回答并核对</h2>
+<p class="lead">按对话界面显示的设置填写。这里只核对答案，不会运行回答中的代码。</p>
+<div class="fields">
+<label>模型与推理强度<input id="model" value="gpt-6.3-astra / xhigh" maxlength="64" autocomplete="off"></label>
+<label>对话环境<select id="mode"><option>新对话</option><option>已有对话</option></select></label>
+</div>
+<label>Codex 的回答<textarea id="answer" placeholder='粘贴完整的 JSON 回答，例如 {"A": …, "B": …}' maxlength="30000" spellcheck="false"></textarea></label>
+<div class="actions"><button id="grade" type="button" class="primary">核对答案</button><button id="save" type="button" disabled>保存本次记录</button><button type="button" id="reset">清空回答</button></div>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="panel history">
+<div class="row"><h2>测试记录</h2><button id="clear" type="button" disabled>清除记录</button></div>
+<p class="lead">建议先在相同设置下新开 3 次对话，记下平时会错哪些题。感觉变差时再测 3 次，观察同类错误是否反复出现。</p>
+<div id="log" class="scroll"></div><div class="note" id="storage" role="status" style="margin-top:12px"></div>
+</section>
+<footer>这是非官方的短题自测，只覆盖代码阅读、排错和规则执行。要评估实际开发表现，可再比较同一项目、同一版本下的修复成功率和单元测试结果。<br>页面不主动联网。请只粘贴测试答案，勿输入登录信息。记录仅保留最近 30 次的时间、设置、得分和错题编号。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const keys=[..."ABCDEFGH"];
+const titles=["Python 引用","JS 执行顺序","SQL 关联","缓存淘汰","二分查找","并行调度","定位反例","事务回滚"];
+const questions=`这是一次固定题组的独立自测。请仅依据以下题面直接作答。不要调用工具、查文件、搜索或运行代码。仅返回一个合法 JSON 对象，用大写 A 到 H 为键，值按各题要求给出，不附说明或 Markdown。
+
+A. Python 3 执行以下语句后，[a,b] 的值是什么？直接给出嵌套数组。
+a = [[0]] * 2
+b = a[:]
+a[0] += [1]
+b[1] = b[1] + [2]
+a.append(b[1])
+b[0][0] = 9
+a[2].append(3)
+
+B. 在空白浏览器页面中执行以下 JavaScript，所有任务结束后 s 是什么字符串？
+let s = "";
+const put = x => { s += x };
+setTimeout(() => put("T"), 0);
+Promise.resolve().then(() => {
+  put("A");
+  queueMicrotask(() => put("B"));
+}).then(() => put("C"));
+(async () => {
+  put("D");
+  await 0;
+  put("E");
+  await 0;
+  put("F");
+})();
+queueMicrotask(() => put("G"));
+put("H");
+
+C. SQLite 查询的结果是什么？按输出顺序返回二维数组。
+WITH a(id) AS (VALUES (1),(2),(3),(4)),
+b(k,v) AS (VALUES (1,4),(1,NULL),(2,0),(2,-2),(4,NULL))
+SELECT a.id, COUNT(*), COUNT(b.k), COUNT(b.v), COALESCE(SUM(b.v),-1)
+FROM a LEFT JOIN b ON a.id=b.k AND (b.v IS NULL OR b.v>=0)
+GROUP BY a.id ORDER BY a.id;
+
+D. 容量为 3 的 LRU 缓存初始为空。下标 t 从 0 开始，每步先删除所有到期项，再访问单个键。首次插入或过期后重插的项在 t+5 开始时到期。命中只更新最近使用顺序，不延长寿命。未命中就插入，若已满先淘汰最久未访问的项。依次访问 ABACDAEADBACB，返回 [命中次数,"最后从最久到最近排列的键拼接串"]。
+
+E. 给定非降序整数数组 a（可为空），要返回首个 >=x 的下标，无此项返回 len(a)。下面的 Python 函数每次只允许把一个编号处整行替换为一个候选项，保持缩进。选择所有能独立修复全部输入的项，用按字母升序拼接的字符串作答。
+def find(a,x):
+    lo,hi = 0,len(a)       # 1
+    while lo < hi:         # 2
+        m = (lo+hi)//2     # 3
+        if a[m] <= x:      # 4
+            lo = m+1       # 5
+        else:
+            hi = m         # 6
+    return lo              # 7
+P 把 4 改为 if a[m] < x:
+Q 把 1 改为 lo,hi = 0,len(a)-1
+R 把 4 改为 if a[m] <= x-1:
+S 把 5 改为 lo = m
+T 把 7 改为 return max(0,lo-1)
+x 也是任意 Python 整数。
+
+F. 两个相同工人从时刻 0 开始，每人同时最多执行一个任务，不可抢占。每个时刻先处理全部完成事件，再按任务字母升序把已满足依赖且尚未启动的任务分给空闲工人，直到工人或就绪任务用尽。任务格式为 名称(耗时,所有前置任务)，- 表示无依赖。
+A(4,-) B(2,-) C(3,-) D(2,B) E(4,AB) F(1,C) G(2,DF) H(1,EG)
+返回按 A 到 H 顺序排列的 8 个开始时刻组成的数组。
+
+G. 下面函数试图求和至少为 4 的非空连续子数组的最短长度，无解返回 0。允许负数。请给出一个让函数结果错误的输入数组，要求所有元素取自 [-2,-1,1,2,3]，先最小化数组长度，再按整数的字典序取最小的数组。只返回该输入数组。
+def solve(a):
+    best, left, total = len(a)+1, 0, 0
+    for i,n in enumerate(a):
+        total += n
+        while total >= 4:
+            best = min(best, i-left+1)
+            total -= a[left]
+            left += 1
+    return 0 if best>len(a) else best
+
+H. SQLite 中已提交的单行表 t 初始 (x,y)=(2,5)。按顺序执行下列语句，返回最终的 [x,y]。
+BEGIN;
+UPDATE t SET x=y+1, y=x*2;
+SAVEPOINT a;
+UPDATE t SET x=x+y, y=x-y;
+SAVEPOINT b;
+UPDATE t SET y=99;
+ROLLBACK TO b;
+UPDATE t SET x=y*3;
+RELEASE b;
+ROLLBACK TO a;
+UPDATE t SET x=x-y, y=y+x;
+RELEASE a;
+COMMIT;`;
+const expected={
+ A:[[[9,1],[9,1],[0,1,2,3]],[[9,1],[0,1,2,3]]],
+ B:"DHAEGBCFT", C:[[1,2,2,1,4],[2,1,1,1,0],[3,1,0,0,-1],[4,1,1,0,-1]],
+ D:[4,"ACB"],E:"PR",F:[0,0,2,4,5,6,7,9],G:[-2,1,3],H:[2,10]
+};
+const reasons=[
+ "浅复制后，两个外层列表起初仍共享同一个内层列表。b[1] 重新绑定后与 a[2] 共享新列表。",
+ "先同步写入 D、H。A 排入 B 和后续的 C，E 排入 F。队列里原有的 G 先于 B、C、F 执行，最后才是计时器。",
+ "左连接保留了 id 为 3 的行。COUNT(*) 统计行，COUNT(列) 会跳过空值，过滤条件还会排除负值。",
+ "在第 2、7、8、12 步命中（从 0 起）。第 5、10 步先让 A 到期，因此这两次都要重插。",
+ "要找第一个不小于 x 的数，只能在 a[m] 严格小于 x 时向右缩小区间。对整数，P 和 R 等价。",
+ "B 完成时 C 比 D 优先。时刻 4 启动 D，时刻 5 启动 E，时刻 6 启动 F。G 和 H 各自等待两个前置任务。",
+ "长度小于 3 时，含负数的数组无法达到 4。这个最小反例的后两项相加为 4，负的首项让整个窗口未触发收缩。",
+ "回滚到 a 恢复 (6,4)。最后一次更新的两个右侧都使用更新前的值，得到 (2,10)。"
+];
+function make(tag,txt,cls){
+ const node=document.createElement(tag);
+ if(txt!==undefined) node.textContent=String(txt);
+ if(cls)node.className=cls;
+ return node;
+}
+keys.forEach((k,i)=>{const li=make("li");li.append(make("b",k),titles[i]);$("topics").append(li)});
+$("prompt").value=questions;
+$("copy").onclick=async()=>{
+ let ok=false;
+ try{await navigator.clipboard.writeText(questions);ok=true}catch{
+   $("preview").open=true;$("prompt").focus();$("prompt").select();
+   try{ok=document.execCommand("copy")}catch{}
+   if(ok)$("preview").open=false;
+ }
+ $("hint").textContent=ok?"已复制。请到 Codex 对话里粘贴并发送。":"已选中全部题目。请按 Ctrl+C 或使用系统复制功能。";
+};
+let draft=null;
+function invalidate(){
+ draft=null;$("save").disabled=true;$("result").replaceChildren();
+}
+for(const id of ["model","mode","answer"]) $(id).addEventListener("input",invalidate);
+$("reset").onclick=()=>{invalidate();$("answer").value="";$("answer").focus()};
+function parse(raw){
+ const fenced=raw.trim().match(/^`{3}(?:json)?\s*([\s\S]*?)\s*`{3}$/i);
+ let obj;
+ try{obj=JSON.parse(fenced?fenced[1]:raw)}
+ catch{throw Error("没有识别到完整 JSON。请只粘贴从 { 到 } 的内容，暂不计分。")}
+ if(!obj||Array.isArray(obj)||typeof obj!=="object") throw Error("需要一个以 A 到 H 为键的 JSON 对象，暂不计分。");
+ const missing=keys.filter(k=>!Object.hasOwn(obj,k));
+ if(missing.length)throw Error("未找到 "+missing.join("、")+"。请检查回答是否完整，暂不计分。");
+ return obj;
+}
+$("grade").onclick=()=>{
+ invalidate();
+ const label=$("model").value.trim(),result=$("result");
+ if(!label){result.append(make("p","请填写本次使用的模型与推理强度。","bad"));return}
+ let answer,wrong;
+ try{
+  answer=parse($("answer").value);
+  wrong=keys.filter(k=>JSON.stringify(answer[k])!==JSON.stringify(expected[k]));
+ }catch(error){result.append(make("p",error.message,"bad"));return}
+ const score=keys.length-wrong.length;
+ result.append(make("div",score+" / 8","score"));
+ result.append(make("p",wrong.length?"请复核 "+wrong.join("、")+" 题。数据类型和数组顺序也会影响判分。":"这次 8 题都答对了。",wrong.length?"bad":"good"));
+ if(Object.keys(answer).length>8)result.append(make("p","已忽略 A 到 H 以外的字段。","note"));
+ keys.forEach((k,i)=>{
+  const detail=make("details"),miss=wrong.includes(k);
+  detail.append(make("summary",k+" · "+titles[i]+(miss?"　需复核":"　通过")));
+  if(miss)detail.append(make("code","本次回答  "+JSON.stringify(answer[k]).slice(0,280)));
+  detail.append(make("code","参考答案  "+JSON.stringify(expected[k])),make("p",reasons[i],"note"));
+  result.append(detail);
+ });
+ draft={time:new Date().toISOString(),label,mode:$("mode").value,wrong:wrong.join(""),score};
+ $("save").disabled=false;
+};
+const storeKey="codex-programming-check-1.0";
+let historyRows=[],persist=true;
+try{
+ const raw=JSON.parse(localStorage.getItem(storeKey)||"[]");
+ if(Array.isArray(raw))historyRows=raw.filter(r=>r&&typeof r.label==="string"&&typeof r.mode==="string"&&typeof r.wrong==="string"&&typeof r.time==="string"&&Number.isInteger(r.score)).slice(0,30);
+}catch{persist=false}
+function renderLog(){
+ const log=$("log");log.replaceChildren();$("clear").disabled=historyRows.length===0;
+ $("storage").textContent=persist?"记录保存在当前浏览器中。无痕模式、移动文件或清除浏览器数据可能导致记录丢失。":"本地存储不可用。新增记录仅在页面打开期间有效。";
+ if(!historyRows.length){log.append(make("div","核对答案后，点「保存本次记录」即可开始比较。","empty"));return}
+ const table=make("table"),head=table.createTHead().insertRow(),body=table.createTBody();
+ ["时间","模型与推理强度","环境","答对","需复核"].forEach(t=>head.append(make("th",t)));
+ for(const r of historyRows){
+  const row=body.insertRow();
+  [new Date(r.time).toLocaleString("zh-CN",{hour12:false}),r.label,r.mode,r.score+" / 8",r.wrong.split("").join("、")||"—"].forEach(v=>row.append(make("td",v)));
+ }
+ log.append(table);
+}
+$("save").onclick=()=>{
+ if(!draft)return;
+ historyRows.unshift(draft);historyRows=historyRows.slice(0,30);
+ try{localStorage.setItem(storeKey,JSON.stringify(historyRows));persist=true}catch{persist=false}
+ draft=null;$("save").disabled=true;renderLog();
+ $("result").prepend(make("p",persist?"已保存本次成绩。":"已添加到本页，关闭后会丢失。","note"));
+};
+$("clear").onclick=()=>{
+ if(!confirm("清除此自测页的全部测试记录？"))return;
+ try{localStorage.removeItem(storeKey)}catch{persist=false}
+ historyRows=[];renderLog();invalidate();
+};
+renderLog();
+</script>
+</body></html>
